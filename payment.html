@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#212529">
+<title>Payment | Warung Amar</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.3.1/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="adminlte.css">
+<link rel="stylesheet" href="sidebar.css">
+
+<style>
+.app-header{background:#212529!important;color:#ced4da!important;border-bottom:1px solid #343a40!important}
+.app-header .nav-link{color:#ced4da!important}
+.app-footer{background:#212529!important;color:#ced4da!important;border-top:1px solid #343a40!important;width:100%;margin-top:auto}
+.app-footer a{color:#0d6efd!important}
+.app-wrapper{min-height:100vh}
+.page-loading{padding:24px;color:#858078}
+</style>
+<link rel="stylesheet" href="css/app.css"></head>
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+<div class="app-wrapper">
+<header class="app-header navbar navbar-expand">
+ <div class="container-fluid">
+  <button class="btn btn-link text-light d-lg-none" id="mobileSidebarToggle" aria-label="Buka menu"><i class="bi bi-list fs-4"></i></button>
+  <ul class="navbar-nav ms-auto">
+   <li class="nav-item dropdown user-menu">
+    <a href="#" class="nav-link dropdown-toggle d-flex align-items-center gap-2" data-bs-toggle="dropdown">
+     <img id="headerAvatar" src="assets/img/pp.png" class="user-image rounded-circle shadow" style="width:32px;height:32px;object-fit:cover" alt="Profile">
+     <span id="headerName">Pengguna</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end">
+     <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i>Profil</a></li>
+     <li><hr class="dropdown-divider"></li>
+     <li><button class="dropdown-item" data-logout><i class="bi bi-box-arrow-right me-2"></i>Logout</button></li>
+    </ul>
+   </li>
+  </ul>
+ </div>
+</header>
+<div class="sidebar-mobile-overlay" id="sidebarOverlay"></div>
+<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+ <div class="sidebar-brand"><a class="brand-link" href="dashboard.html">
+  <img src="assets/img/pp.png" alt="Warung Amar" class="brand-image opacity-75 shadow">
+  <span class="brand-text fw-light">Warung Amar</span>
+ </a></div>
+ <div class="sidebar-wrapper"><nav class="sidebar-nav-custom"><ul class="nav sidebar-menu flex-column" id="navigation">
+ <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="nav-icon bi bi-house"></i><p>Home</p></a></li><li class="nav-item"><a class="nav-link" href="menu.html"><i class="nav-icon bi bi-journal-richtext"></i><p>Menu</p></a></li><li class="nav-item"><a class="nav-link" href="cart.html"><i class="nav-icon bi bi-cart3"></i><p>Cart <span class="badge text-bg-danger ms-2" id="sidebarCartCount">0</span></p></a></li><li class="nav-item"><a class="nav-link" href="history.html"><i class="nav-icon bi bi-clock-history"></i><p>Order History</p></a></li>
+ <li class="nav-item sidebar-logout"><button class="nav-link w-100 text-start" data-logout><i class="nav-icon bi bi-box-arrow-left"></i><p>Logout</p></button></li>
+ </ul></nav></div>
+</aside>
+<main class="app-main">
+<div class="food-page"><div class="food-topline"><div><div class="food-eyebrow">Almost there</div><h1 class="food-heading">Payment</h1><p class="food-subtitle">Pilih metode pembayaran untuk pesananmu.</p></div><a href="cart.html" class="food-btn food-btn-light">Kembali ke Cart</a></div>
+<div class="row g-4"><div class="col-lg-7"><div class="food-panel"><div id="paymentMessage" class="alert d-none"></div><form id="paymentForm">
+<h3 class="fs-5 fw-bold mb-3">Metode Pembayaran</h3>
+<div class="form-check mb-3"><input class="form-check-input" type="radio" name="payment_method" id="payCash" value="cash" checked><label class="form-check-label" for="payCash">Cash (Bayar di kasir)</label></div>
+<div class="form-check mb-3"><input class="form-check-input" type="radio" name="payment_method" id="payQris" value="qris"><label class="form-check-label" for="payQris">QRIS</label></div>
+<div class="form-check mb-3"><input class="form-check-input" type="radio" name="payment_method" id="payTransfer" value="transfer"><label class="form-check-label" for="payTransfer">Transfer Bank</label></div>
+<div id="transferFields" class="d-none"><hr><h5>Data Transfer</h5><div class="mb-3"><label class="form-label">Nama Pengirim</label><input class="form-control" name="sender_name"></div><div class="mb-3"><label class="form-label">Bank Pengirim</label><select class="form-select" name="sender_bank"><option value="">Pilih bank</option><option>BCA</option><option>BRI</option><option>BNI</option><option>Mandiri</option><option>BSI</option><option>CIMB Niaga</option><option>Permata</option><option>Bank lainnya</option></select></div><div class="mb-3"><label class="form-label">Nomor Rekening</label><input class="form-control" name="sender_account"></div><div class="mb-3"><label class="form-label">Nominal Transfer</label><input class="form-control" type="number" name="transfer_amount"></div><div class="mb-3"><label class="form-label">Referensi Transfer</label><input class="form-control" name="transfer_reference"></div></div>
+<button type="submit" class="food-btn mt-3">Buat Pesanan</button></form></div></div><div class="col-lg-5"><div class="food-panel"><h3 class="fs-5 fw-bold mb-3">Ringkasan Pesanan</h3><div id="paymentSummary"></div></div></div></div></div>
+</main>
+<footer class="app-footer"><strong>Copyright © 2026&nbsp; Warung Amar.</strong> All rights reserved.</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/app.js"></script>
+
+</body></html>

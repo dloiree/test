@@ -1,0 +1,159 @@
+
+/* =========================================
+   SIDEBAR DASAR
+========================================= */
+
+.app-sidebar {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    transition: margin-left .3s ease, width .3s ease;
+}
+
+.app-sidebar .sidebar-wrapper {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+}
+
+.app-sidebar .sidebar-nav-custom {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.app-sidebar .sidebar-menu {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+/* =========================================
+   MENU SIDEBAR
+========================================= */
+
+.app-sidebar .nav-link {
+    position: relative;
+    width: calc(100% - 24px);
+    margin: 3px 12px;
+    border-radius: 8px;
+    box-sizing: border-box;
+
+    transition:
+        background-color .25s ease,
+        color .25s ease,
+        transform .2s ease,
+        box-shadow .25s ease;
+}
+
+.app-sidebar .nav-link:hover {
+    transform: translateX(3px);
+}
+
+.app-sidebar .nav-link:active {
+    transform: scale(.96);
+}
+
+.app-sidebar .nav-link.active {
+    background-color: #ffffff;
+    color: #212529 !important;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(0,0,0,.12);
+}
+
+.app-sidebar .nav-link.active .nav-icon {
+    transform: scale(1.12);
+}
+
+.app-sidebar .nav-icon {
+    transition: transform .25s ease;
+}
+
+/* LOGOUT DI BAGIAN BAWAH */
+.app-sidebar .sidebar-menu > .sidebar-logout {
+    margin-top: auto;
+    padding-bottom: 12px;
+}
+
+/* =========================================
+   AREA KONTEN
+========================================= */
+
+.app-main {
+    min-width: 0;
+    width: 100%;
+}
+
+/* =========================================
+   MOBILE SIDEBAR
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    .sidebar-expand-lg .app-sidebar {
+        position: fixed !important;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 250px;
+        max-width: 85vw;
+        height: 100vh;
+        height: 100dvh;
+        z-index: 1045;
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition:
+            transform .3s ease,
+            visibility .3s ease;
+        box-shadow: 4px 0 24px rgba(0,0,0,.18);
+    }
+
+    /* SIDEBAR TERBUKA */
+    .sidebar-expand-lg.sidebar-open .app-sidebar {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    /* OVERLAY */
+    .sidebar-mobile-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1040;
+        background: rgba(0,0,0,.45);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity .3s ease, visibility .3s ease;
+    }
+
+    .sidebar-expand-lg.sidebar-open .sidebar-mobile-overlay {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    body.sidebar-open-mobile {
+        overflow: hidden;
+    }
+
+    .app-header {
+        position: sticky;
+        top: 0;
+        z-index: 1030;
+    }
+}
+
+/* =========================================
+   DESKTOP SIDEBAR
+========================================= */
+
+@media (min-width: 992px) {
+    .sidebar-mini.sidebar-collapse .app-sidebar {
+        transition: width .3s ease, margin-left .3s ease;
+    }
+
+    .sidebar-mobile-overlay {
+        display: none !important;
+    }
+}
